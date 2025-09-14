@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Navigator - Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-color: #6a38c2;
+      --primary-light: #8a5cff;
+      --light-bg: #f8f5ff;
+      --border-color: #e0d6ff;
+      --text-dark: #2a2730;
+      --text-light: #6c6779;
+      --accent: #fa6021;
+      --white: #ffffff;
+      --success: #4caf50;
+      --gradient: linear-gradient(135deg, #6a38c2 0%, #8a5cff 100%);
+      --cover-gradient: linear-gradient(135deg, #6a38c2 0%, #8a5cff 50%, #fa6021 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      background: var(--white);
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 10px rgba(106, 56, 194, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      cursor: pointer;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    .profile-dropdown {
+      position: relative;
+    }
+
+    .profile-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gradient);
+      border: none;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .profile-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .profile-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 50px;
+      right: 0;
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      padding: 1rem 0;
+      min-width: 200px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-menu.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      padding: 0.8rem 1.5rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .dropdown-item:hover {
+      background: var(--light-bg);
+    }
+
+    .dropdown-item i {
+      margin-right: 0.8rem;
+      color: var(--primary-color);
+    }
+
+    /* Page Container */
+    .page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Cover Photo Section */
+    .cover-section {
+      background: var(--cover-gradient);
+      height: 300px;
+      border-radius: 20px;
+      margin: 2rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-text {
+      text-align: center;
+      color: white;
+    }
+
+    .cover-text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .cover-text p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    /* Profile Header */
+    .profile-header {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 20px rgba(106, 56, 194, 0.1);
+      position: relative;
+      margin-top: -100px;
+      z-index: 10;
+    }
+
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--gradient);
+      border: 5px solid var(--white);
+      box-shadow: 0 5px 20px rgba(106, 56, 194, 0.2);
+      overflow: hidden;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-details h1 {
+      font-size: 2rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-details .title {
+      color: var(--primary-color);
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-details .location {
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--light-bg);
+      border-radius: 15px;
+      transition: transform 0.2s;
+    }
+
+    .stat-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .stat-label {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Skills & Knowledge Section */
+    .content-section {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 20px rgba(106, 56, 194, 0.1);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title i {
+      color: var(--primary-color);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill-category {
+      background: var(--light-bg);
+      border-radius: 15px;
+      padding: 1.5rem;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .skill-category:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-3px);
+    }
+
+    .category-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .category-title i {
+      color: var(--primary-color);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      background: var(--primary-color);
+      color: var(--white);
+      padding: 0.4rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .skill-progress {
+      margin-top: 1rem;
+    }
+
+    .progress-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--border-color);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gradient);
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+
+    /* Career Path Cards */
+    .career-card {
+      background: var(--light-bg);
+      border-radius: 15px;
+      padding: 1.5rem;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .career-card:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(106, 56, 194, 0.2);
+    }
+
+    .career-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .career-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .career-match {
+      background: var(--success);
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+    }
+
+    .choose-btn {
+      background: var(--gradient);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .choose-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(106, 56, 194, 0.4);
+    }
+
+    /* Page Styles */
+    .page {
+      display: none;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      background: var(--gradient);
+      color: white;
+      padding: 3rem 2rem;
+      border-radius: 20px;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      box-shadow: 0 4px 15px rgba(106, 56, 194, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(106, 56, 194, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--light-bg);
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+    }
+
+    /* Tutorial Section Styles */
+    .tutorial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .tutorial-card {
+      background: var(--white);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .tutorial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .tutorial-thumbnail {
+      width: 100%;
+      height: 200px;
+      background: var(--light-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tutorial-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .play-icon {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: rgba(0, 0, 0, 0.8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .play-icon:hover {
+      background: var(--primary-color);
+      transform: scale(1.1);
+    }
+
+    .tutorial-content {
+      padding: 1.5rem;
+    }
+
+    .tutorial-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .tutorial-description {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .tutorial-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    .tutorial-duration {
+      background: var(--light-bg);
+      padding: 0.3rem 0.8rem;
+      border-radius: 15px;
+    }
+
+    /* Learning Path Styles */
+    .learning-path {
+      background: var(--white);
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border-left: 5px solid var(--primary-color);
+    }
+
+    .path-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: var(--light-bg);
+      border-radius: 10px;
+    }
+
+    .step-number {
+      width: 30px;
+      height: 30px;
+      background: var(--gradient);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .step-content h4 {
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-content p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    /* Settings toggles */
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 24px;
+      background: var(--border-color);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .toggle-switch.active {
+      background: var(--primary-color);
+    }
+
+    .toggle-slider {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    .toggle-switch.active .toggle-slider {
+      transform: translateX(26px);
+    }
+
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .setting-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 1rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .profile-info {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .cover-text h2 {
+        font-size: 2rem;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tutorial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo" onclick="showPage('profile')">Career<span>Navigator</span></div>
+      <ul class="nav-links">
+        <li><a href="#" onclick="showPage('profile')">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Career</a></li>
+        <li><a href="#">Service</a></li>
+        <li><a href="#">Reviews</a></li>
+      </ul>
+      <div class="profile-dropdown">
+        <button class="profile-btn" onclick="toggleDropdown()">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Profile">
+        </button>
+        <div class="dropdown-menu" id="dropdownMenu">
+          <a href="#" class="dropdown-item" onclick="showPage('edit-profile')">
+            <i class="ri-user-line"></i> Edit Profile
+          </a>
+          <a href="#" class="dropdown-item" onclick="showPage('settings')">
+            <i class="ri-settings-line"></i> Settings & Privacy
+          </a>
+          <a href="#" class="dropdown-item" onclick="showPage('help')">
+            <i class="ri-question-line"></i> Help & Support
+          </a>
+          <a href="#" class="dropdown-item" onclick="logout()">
+            <i class="ri-logout-line"></i> Logout
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-container">
+    <!-- Profile Page -->
+    <div id="profile" class="page active">
+      <!-- Cover Photo -->
+      <div class="cover-section">
+        <div class="cover-overlay">
+          <div class="cover-text">
+            <h2>Saru Khanal</h2>
+            <p>Navigating the Future of Technology</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-info">
+          <div class="profile-avatar">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Saru Khanal">
+          </div>
+          <div class="profile-details">
+            <h1>Saru Khanal</h1>
+            <div class="title">AI & Full Stack Developer</div>
+            <div class="location">
+              <i class="ri-map-pin-line"></i>
+              Kathmandu, Nepal
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat-item">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Career Paths Explored</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">15</div>
+            <div class="stat-label">Skills Mastered</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">92%</div>
+            <div class="stat-label">Profile Completion</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Certifications</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills & Knowledge -->
+      <div class="content-section">
+        <h2 class="section-title">
+          <i class="ri-star-line"></i>
+          Skills & Knowledge Highlights
+        </h2>
+        <div class="skills-grid">
+          <div class="skill-category">
+            <div class="category-title">
+              <i class="ri-code-line"></i>
+              Programming Languages
+            </div>
+            <div class="skill-list">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">TypeScript</span>
+              <span class="skill-tag">C++</span>
+            </div>
+            <div class="skill-progress">
+              <div class="progress-item">
+                <span>Python</span>
+                <span>95%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 95%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <div class="category-title">
+              <i class="ri-window-line"></i>
+              Web Technologies
+            </div>
+            <div class="skill-list">
+              <span class="skill-tag">React</span>
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">Express</span>
+              <span class="skill-tag">MongoDB</span>
+              <span class="skill-tag">PostgreSQL</span>
+            </div>
+            <div class="skill-progress">
+              <div class="progress-item">
+                <span>React</span>
+                <span>90%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 90%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <div class="category-title">
+              <i class="ri-brain-line"></i>
+              AI & Machine Learning
+            </div>
+            <div class="skill-list">
+              <span class="skill-tag">TensorFlow</span>
+              <span class="skill-tag">PyTorch</span>
+              <span class="skill-tag">Scikit-learn</span>
+              <span class="skill-tag">OpenCV</span>
+              <span class="skill-tag">NLP</span>
+            </div>
+            <div class="skill-progress">
+              <div class="progress-item">
+                <span>Machine Learning</span>
+                <span>85%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 85%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <div class="category-title">
+              <i class="ri-tools-line"></i>
+              Tools & Technologies
+            </div>
+            <div class="skill-list">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">AWS</span>
+              <span class="skill-tag">Figma</span>
+              <span class="skill-tag">Postman</span>
+            </div>
+            <div class="skill-progress">
+              <div class="progress-item">
+                <span>DevOps</span>
+                <span>75%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 75%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Career Recommendations -->
+      <div class="content-section">
+        <h2 class="section-title">
+          <i class="ri-trophy-line"></i>
+          Recommended Career Paths
+        </h2>
+        <div class="tutorial-grid">
+          <div class="career-card" data-career="ai-engineer">
+            <div class="career-match">95% Match</div>
+            <div class="category-title">
+              <i class="ri-brain-line"></i>
+              AI Engineer
+            </div>
+            <p style="color: var(--text-light); margin-bottom: 1rem;">Your strongest recommendation based on your AI skills and interests. Build intelligent systems and machine learning models.</p>
+            <div class="skill-list">
+              <span class="skill-tag">High Demand</span>
+              <span class="skill-tag">$120K+ Salary</span>
+              <span class="skill-tag">Remote Friendly</span>
+            </div>
+            <button class="choose-btn" onclick="chooseCareer('ai-engineer')">
+              <i class="ri-play-circle-line"></i>
+              Start Learning Path
+            </button>
+          </div>
+
+          <div class="career-card" data-career="fullstack-developer">
+            <div class="career-match">88% Match</div>
+            <div class="category-title">
+              <i class="ri-code-s-slash-line"></i>
+              Full Stack Developer
+            </div>
+            <p style="color: var(--text-light); margin-bottom: 1rem;">Perfect blend of your frontend and backend skills. Create complete web applications from start to finish.</p>
+            <div class="skill-list">
+              <span class="skill-tag">Versatile Role</span>
+              <span class="skill-tag">$90K+ Salary</span>
+              <span class="skill-tag">Startup Ready</span>
+            </div>
+            <button class="choose-btn" onclick="chooseCareer('fullstack-developer')">
+              <i class="ri-play-circle-line"></i>
+              Start Learning Path
+            </button>
+          </div>
+
+          <div class="career-card" data-career="data-scientist">
+            <div class="career-match">82% Match</div>
+            <div class="category-title">
+              <i class="ri-bar-chart-line"></i>
+              Data Scientist
+            </div>
+            <p style="color: var(--text-light); margin-bottom: 1rem;">Leverage your analytical skills and programming knowledge to extract insights from complex datasets.</p>
+            <div class="skill-list">
+              <span class="skill-tag">Growing Field</span>
+              <span class="skill-tag">$110            <span class="skill-tag">$110K+ Salary</span>
+              <span class="skill-tag">Research Focus</span>
+            </div>
+            <button class="choose-btn" onclick="chooseCareer('data-scientist')">
+              <i class="ri-play-circle-line"></i>
+              Start Learning Path
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Profile Page -->
+    <div id="edit-profile" class="page">
+      <div class="page-header">
+        <h1>Edit Your Profile</h1>
+        <p>Update your personal and professional information</p>
+      </div>
+      
+      <div class="content-section">
+        <form id="profile-form">
+          <div class="form-group">
+            <label for="full-name">Full Name</label>
+            <input type="text" id="full-name" value="Saru Khanal" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="job-title">Job Title</label>
+            <input type="text" id="job-title" value="AI & Full Stack Developer" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" value="Kathmandu, Nepal" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="bio">Bio</label>
+            <textarea id="bio" rows="4">Passionate about building intelligent systems and beautiful web applications. Combining AI expertise with full stack development skills to create innovative solutions.</textarea>
+          </div>
+          
+          <div class="form-group">
+            <label>Skills</label>
+            <div class="skill-list" style="margin-top: 0.5rem;">
+              <span class="skill-tag">Python <i class="ri-close-line"></i></span>
+              <span class="skill-tag">JavaScript <i class="ri-close-line"></i></span>
+              <span class="skill-tag">React <i class="ri-close-line"></i></span>
+              <span class="skill-tag">TensorFlow <i class="ri-close-line"></i></span>
+              <span class="skill-tag">Node.js <i class="ri-close-line"></i></span>
+              <input type="text" placeholder="Add new skill" style="width: auto; display: inline-block; padding: 0.4rem 0.8rem;">
+            </div>
+          </div>
+          
+          <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="button" class="btn btn-primary">Save Changes</button>
+            <button type="button" class="btn btn-secondary" onclick="showPage('profile')">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Settings Page -->
+    <div id="settings" class="page">
+      <div class="page-header">
+        <h1>Settings & Privacy</h1>
+        <p>Manage your account preferences and privacy settings</p>
+      </div>
+      
+      <div class="content-section">
+        <h2 class="section-title">
+          <i class="ri-user-settings-line"></i>
+          Account Settings
+        </h2>
+        
+        <div class="setting-item">
+          <div>
+            <h4>Email Notifications</h4>
+            <p>Receive updates and career recommendations</p>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSetting(this)">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <div>
+            <h4>Push Notifications</h4>
+            <p>Get alerts for new learning opportunities</p>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSetting(this)">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <div>
+            <h4>Dark Mode</h4>
+            <p>Switch to dark color theme</p>
+          </div>
+          <div class="toggle-switch" onclick="toggleSetting(this)">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        
+        <h2 class="section-title" style="margin-top: 2rem;">
+          <i class="ri-shield-keyhole-line"></i>
+          Privacy Settings
+        </h2>
+        
+        <div class="setting-item">
+          <div>
+            <h4>Public Profile</h4>
+            <p>Allow others to view your profile</p>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSetting(this)">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <div>
+            <h4>Show Skills</h4>
+            <p>Display your skills to potential employers</p>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSetting(this)">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        
+        <div style="margin-top: 2rem;">
+          <button class="btn btn-primary">Save Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help Page -->
+    <div id="help" class="page">
+      <div class="page-header">
+        <h1>Help & Support</h1>
+        <p>Find answers to your questions or contact our support team</p>
+      </div>
+      
+      <div class="content-section">
+        <h2 class="section-title">
+          <i class="ri-question-line"></i>
+          Frequently Asked Questions
+        </h2>
+        
+        <div class="learning-path">
+          <div class="path-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>How do I update my career goals?</h4>
+              <p>You can update your career goals from the Profile page by clicking on the "Edit Profile" button.</p>
+            </div>
+          </div>
+          
+          <div class="path-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>How are career recommendations generated?</h4>
+              <p>Our algorithm analyzes your skills, experience, and preferences to suggest the most suitable career paths.</p>
+            </div>
+          </div>
+          
+          <div class="path-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Can I share my profile with employers?</h4>
+              <p>Yes, you can make your profile public in the Privacy Settings to share it with potential employers.</p>
+            </div>
+          </div>
+        </div>
+        
+        <h2 class="section-title" style="margin-top: 2rem;">
+          <i class="ri-customer-service-line"></i>
+          Contact Support
+        </h2>
+        
+        <div class="content-section" style="background: var(--light-bg);">
+          <p>If you need further assistance, please contact our support team:</p>
+          <div style="margin-top: 1rem;">
+            <p><i class="ri-mail-line" style="color: var(--primary-color);"></i> support@careernavigator.com</p>
+            <p><i class="ri-phone-line" style="color: var(--primary-color);"></i> +1 (555) 123-4567</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle dropdown menu
+    function toggleDropdown() {
+      const dropdown = document.getElementById('dropdownMenu');
+      dropdown.classList.toggle('active');
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      const dropdown = document.getElementById('dropdownMenu');
+      const profileBtn = document.querySelector('.profile-btn');
+      
+      if (!profileBtn.contains(event.target) && !dropdown.contains(event.target)) {
+        dropdown.classList.remove('active');
+      }
+    });
+
+    // Show specific page and hide others
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      
+      document.getElementById(pageId).classList.add('active');
+      document.getElementById('dropdownMenu').classList.remove('active');
+    }
+
+    // Toggle settings switches
+    function toggleSetting(element) {
+      element.classList.toggle('active');
+    }
+
+    // Choose career path
+    function chooseCareer(career) {
+      alert(`You've selected the ${career.replace('-', ' ')} career path! Starting your personalized learning journey.`);
+      // In a real app, this would redirect to the learning path page
+    }
+
+    // Logout function
+    function logout() {
+      alert('You have been logged out. Redirecting to login page...');
+      // In a real app, this would clear session and redirect
+    }
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set progress bar animations
+      document.querySelectorAll('.progress-fill').forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0';
+        setTimeout(() => {
+          bar.style.width = width;
+        }, 100);
+      });
+    });
+  </script>
+</body>
+</html>

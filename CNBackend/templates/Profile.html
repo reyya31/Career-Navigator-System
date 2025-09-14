@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Profile - Career Navigator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgb(233, 234, 237);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background-color:white;
+            color: #6a38c2;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+       .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: #fa6021;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            background: #f8f9fa;
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            margin: 0 10px;
+            text-decoration: none;
+            color: #495057;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: #6a38c2;
+            color: white;
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            background:#6a38c2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background:#672acf;
+            transform: translateY(-2px);
+        }
+
+        .profile-content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-sidebar {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            height: fit-content;
+        }
+
+        .user-info {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+        }
+
+        .user-name {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .user-career {
+            color: #4b6cb7;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .career-match {
+            background: #6a38c2;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 14px;
+            display: inline-block;
+        }
+
+        .profile-details {
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: #6c757d;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #2c3e50;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .skill {
+            background:#6a38c2;
+            color:#e3f2fd;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+
+        .profile-main {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #6a38c2;
+        }
+
+        .roadmap-container {
+            margin-bottom: 40px;
+        }
+
+        .roadmap {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .roadmap::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 10px;
+            width: 3px;
+            background-color: #4b6cb7;
+            border-radius: 3px;
+        }
+
+        .roadmap-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #4b6cb7;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-img {
+            height: 160px;
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+
+        .resource-content {
+            padding: 20px;
+        }
+
+        .resource-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .resource-desc {
+            color: #6c757d;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .resource-link {
+            display: inline-block;
+            color: #4b6cb7;
+            font-weight: 500;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 14px;
+            margin-top: 30px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .no-roadmap {
+            text-align: center;
+            padding: 40px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .no-roadmap i {
+            font-size: 50px;
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+
+        .no-roadmap p {
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(75, 108, 183, 0.4);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .external-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #4b6cb7;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .external-link:hover {
+            background: #3a5a9b;
+            transform: translateY(-2px);
+        }
+
+        .guidelines-list, .tutorials-list {
+            list-style-type: none;
+            margin-left: 20px;
+        }
+
+        .guidelines-list li, .tutorials-list li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .guidelines-list li:before, .tutorials-list li:before {
+            content: "•";
+            color: #4b6cb7;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Career<span>Navigator</span></div>
+        </header>
+
+        <div class="nav-container">
+            <a class="nav-link active" href="{{ url_for('homepage') }}">Home</a>
+            <a class="nav-link active" data-target="roadmaps">Roadmaps</a>
+            <a class="nav-link" data-target="guidelines">Guidelines</a>
+            <a class="nav-link" data-target="tutorials">Tutorials</a>
+            <button class="logout-btn">Logout</button>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-sidebar">
+                <div class="user-info">
+                    <img src="{{ url_for('static', filename='assets/client1.jpg') }}" 
+                         alt="Profile" class="profile-pic">
+                    <h2 class="user-name">{{ user.fullname }}</h2>
+                    <p class="user-career">{{ career_key }}</p>
+                    <span class="career-match">{{ user.match if user.match else '85%' }} Match</span>
+                </div>
+
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Semester</div>
+                        <div class="detail-value">{{ user.semester }}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Interests</div>
+                        <div class="detail-value">{{ user.interests }}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Skills</div>
+                        <div class="skills-container">
+                            {% for skill in user.skills.split(',') %}
+                                <span class="skill">{{ skill.strip() }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Favorite Subjects</div>
+                        <div class="detail-value">{{ user.subjects }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-main">
+                <!-- Roadmaps Section -->
+                <div id="roadmaps" class="content-section active">
+                    <h2 class="section-title">Your {{ career_key }} Career Roadmap</h2>
+                    
+                    <div class="roadmap-container">
+                        <div class="roadmap" id="roadmap-content">
+                        </div>
+                    </div>
+
+                    <h2 class="section-title">Recommended Learning Resources</h2>
+                    <div class="resources-grid" id="resources-content">
+                    </div>
+                    
+                    <a href="#" target="_blank" class="external-link" id="external-resources-link">Explore More Career Resources</a>
+                </div>
+
+                <!-- Guidelines Section -->
+                <div id="guidelines" class="content-section">
+                    <h2 class="section-title">{{ career_key }} Career Guidelines</h2>
+                    
+                    <div class="step-content">
+                        <h3 class="step-title">Essential Guidelines for Success</h3>
+                        <ul class="guidelines-list" id="guidelines-content">
+                        </ul>
+                    </div>
+                    
+                    <a href="#" target="_blank" class="external-link" id="external-guidelines-link">Explore More Career Guidelines</a>
+                </div>
+
+                <!-- Tutorials Section -->
+                <div id="tutorials" class="content-section">
+                    <h2 class="section-title">{{ career_key }} Tutorials</h2>
+                    
+                    <div class="step-content">
+                        <h3 class="step-title">Recommended Tutorials to Get Started</h3>
+                        <ul class="tutorials-list" id="tutorials-content">
+                        </ul>
+                    </div>
+                    
+                    <a href="#" target="_blank" class="external-link" id="external-tutorials-link">Explore More Tutorials</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Career Navigator &copy; 2025. Your personalized career development platform.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Career data for different paths
+        const careerData = {
+            "UI/UX Designer": {
+                title: "UI/UX Design Career",
+                roadmap: [
+                    { step: "Learn Design Fundamentals", desc: "Understand color theory, typography, layout principles, and design psychology. (2-3 months)" },
+                    { step: "Master Design Tools", desc: "Learn Figma, Adobe XD, or Sketch. (1-2 months)" },
+                    { step: "User Research & Testing", desc: "Conduct user research, personas, and usability testing. (2 months)" },
+                    { step: "Build a Portfolio", desc: "Create 3-5 case studies showcasing your design process." },
+                    { step: "Job Preparation", desc: "Prepare resume, practice interviews, and apply for jobs." }
+                ],
+                resources: [
+                    { title: "Figma for Beginners", desc: "Learn Figma for UI design, prototyping, and collaboration.", link: "https://www.figma.com/resources/learn-design/" },
+                    { title: "UX Research Methods", desc: "Master user research techniques to create better UX.", link: "https://www.interaction-design.org/literature/topics/ux-research" },
+                    { title: "UI Design Patterns", desc: "Learn common UI patterns and best practices.", link: "https://ui-patterns.com/" }
+                ],
+                guidelines: [
+                    "Understand User-Centered Design: Always prioritize user needs and preferences in your design process.",
+                    "Develop Empathy: Put yourself in the user's shoes to create more intuitive experiences.",
+                    "Master Design Tools: Become proficient in Figma, Sketch, Adobe XD, and other industry-standard tools.",
+                    "Learn Basic Frontend Development: Understanding HTML, CSS, and JavaScript helps you communicate with developers.",
+                    "Build a Strong Portfolio: Showcase case studies that demonstrate your process and problem-solving skills.",
+                    "Stay Updated with Trends: Follow design blogs, attend webinars, and join design communities.",
+                    "Practice Critique & Feedback: Learn to give and receive constructive feedback on designs.",
+                    "Network with Designers: Connect with other designers through events, social media, and online forums."
+                ],
+                tutorials: [
+                    "Figma Tutorial for UI Design: Complete beginner to advanced Figma workflow.",
+                    "UX Research Methods: Learn how to conduct effective user research.",
+                    "Wireframing & Prototyping: Create low and high-fidelity prototypes.",
+                    "Design Systems: Build consistent and scalable design systems.",
+                    "Accessibility in Design: Learn to create inclusive designs for all users.",
+                    "UI Animation: Add meaningful motion to your interfaces.",
+                    "Portfolio Building: Create a standout portfolio that gets you hired.",
+                    "Design Thinking Workshop: Facilitate effective design thinking sessions."
+                ],
+                external: "https://youtu.be/Q324oRLYhlM?si=PNZyhJJcaWsvGY5M"
+            },
+            "Web Developer": {
+                title: "Web Development Career",
+                roadmap: [
+                    { step: "Learn HTML, CSS, JS", desc: "Master the fundamentals of web development." },
+                    { step: "Frontend Frameworks", desc: "React, Angular, or Vue.js for modern frontend apps." },
+                    { step: "Backend Basics", desc: "Node.js, Flask, or Django with databases." },
+                    { step: "Version Control", desc: "Learn Git/GitHub for collaboration." },
+                    { step: "Build Projects", desc: "Personal website, e-commerce, or portfolio apps." },
+                    { step: "Job Preparation", desc: "Polish resume, apply for internships & jobs." }
+                ],
+                resources: [
+                    { title: "MDN Web Docs", desc: "Comprehensive documentation for web standards.", link: "https://developer.mozilla.org/" },
+                    { title: "FreeCodeCamp", desc: "Interactive coding challenges & projects.", link: "https://www.freecodecamp.org/" },
+                    { title: "The Odin Project", desc: "Full-stack curriculum for web development.", link: "https://www.theodinproject.com/" }
+                ],
+                guidelines: [
+                    "Practice daily coding: Consistent practice is key to mastering web development.",
+                    "Build and deploy real projects: Create portfolio pieces that demonstrate your skills.",
+                    "Contribute to open source: Gain experience and build your reputation in the community.",
+                    "Understand databases & APIs: Learn how to work with data and create robust backends.",
+                    "Stay updated with new frameworks: The web development landscape changes rapidly.",
+                    "Learn DevOps basics: Understand deployment, CI/CD, and server management."
+                ],
+                tutorials: [
+                    "JavaScript Crash Course: Learn the fundamentals of JavaScript programming.",
+                    "React Beginner Tutorial: Build your first React application from scratch.",
+                    "Flask/Django Basics: Create web applications with Python frameworks.",
+                    "Node.js + Express Guide: Build server-side applications with JavaScript.",
+                    "Responsive Design with CSS: Create websites that work on all devices.",
+                    "Git & GitHub Workflow: Master version control and collaboration."
+                ],
+                external: "https://youtu.be/tVzUXW6siu0?si=Zehqw2Gqgdn1zMix"
+            },
+            "Data Analyst": {
+                title: "Data Analyst Career",
+                roadmap: [
+                    { step: "Learn Python & Statistics", desc: "Numpy, Pandas, Matplotlib, basic stats & probability." },
+                    { step: "Data Cleaning & Visualization", desc: "Learn EDA and data visualization tools." },
+                    { step: "Machine Learning Basics", desc: "Regression, classification, clustering models." },
+                    { step: "Deep Learning", desc: "Neural networks, TensorFlow, PyTorch." },
+                    { step: "Projects & Portfolio", desc: "Build Kaggle projects and case studies." },
+                    { step: "Job Prep", desc: "Prepare resume, Kaggle/GitHub portfolio, and interviews." }
+                ],
+                resources: [
+                    { title: "Kaggle Courses", desc: "Hands-on machine learning & data science tutorials.", link: "https://www.kaggle.com/learn" },
+                    { title: "Analytics Vidhya", desc: "Great resource for beginners in data science.", link: "https://www.analyticsvidhya.com/" },
+                    { title: "Towards Data Science", desc: "Articles on ML, AI, and DS trends.", link: "https://towardsdatascience.com/" }
+                ],
+                guidelines: [
+                    "Master Python, R, SQL: These are the fundamental tools of data science.",
+                    "Focus on mathematics & statistics: Strong theoretical foundation is crucial.",
+                    "Work on datasets: Practice with real datasets from Kaggle, UCI ML Repo, etc.",
+                    "Build predictive models: Learn to create, evaluate, and improve ML models.",
+                    "Publish notebooks & blogs: Share your work and build your online presence.",
+                    "Keep learning new ML libraries: The field evolves rapidly with new tools."
+                ],
+                tutorials: [
+                    "Python for Data Science: Learn Pandas, Numpy, and data manipulation.",
+                    "Intro to Pandas & Numpy: Master data manipulation with these libraries.",
+                    "Data Visualization with Matplotlib: Create insightful charts and graphs.",
+                    "Scikit-learn ML Crash Course: Build machine learning models in Python.",
+                    "Deep Learning with PyTorch: Introduction to neural networks and deep learning.",
+                    "SQL for Data Science: Query databases and work with relational data."
+                ],
+                external: "https://youtu.be/zwasdVPPFFw?si=zOZnuwj2Go1Ed2tY"
+            }
+        };
+
+        // Function to update the profile based on career
+        function updateProfile(careerKey) {
+            const career = careerData[careerKey];
+            if (!career) {
+                console.error("No career data found for:", careerKey);
+                return;
+            }
+            
+            // Update roadmap
+            const roadmapContainer = document.getElementById('roadmap-content');
+            roadmapContainer.innerHTML = '';
+            
+            career.roadmap.forEach((step, index) => {
+                const stepElement = document.createElement('div');
+                stepElement.className = 'roadmap-step';
+                stepElement.innerHTML = `
+                    <div class="step-icon">${index + 1}</div>
+                    <div class="step-content">
+                        <h3 class="step-title">${step.step}</h3>
+                        <p>${step.desc}</p>
+                    </div>
+                `;
+                roadmapContainer.appendChild(stepElement);
+            });
+            
+            // Update resources
+            const resourcesGrid = document.getElementById('resources-content');
+            resourcesGrid.innerHTML = '';
+            
+            career.resources.forEach(resource => {
+                const resourceElement = document.createElement('div');
+                resourceElement.className = 'resource-card';
+                resourceElement.innerHTML = `
+                    <div class="resource-img">
+                        <i class="ri-book-open-line"></i>
+                    </div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">${resource.title}</h3>
+                        <p class="resource-desc">${resource.desc}</p>
+                        <a href="${resource.link}" target="_blank" class="external-link">Start Learning</a>
+                    </div>
+                `;
+                resourcesGrid.appendChild(resourceElement);
+            });
+            
+            // Update guidelines
+            const guidelinesList = document.getElementById('guidelines-content');
+            guidelinesList.innerHTML = '';
+            
+            career.guidelines.forEach(guideline => {
+                const li = document.createElement('li');
+                li.innerHTML = `<strong>${guideline.split(':')[0]}:</strong> ${guideline.split(':')[1] || guideline}`;
+                guidelinesList.appendChild(li);
+            });
+            
+            // Update tutorials
+            const tutorialsList = document.getElementById('tutorials-content');
+            tutorialsList.innerHTML = '';
+            
+            career.tutorials.forEach(tutorial => {
+                const li = document.createElement('li');
+                li.innerHTML = `<strong>${tutorial.split(':')[0]}:</strong> ${tutorial.split(':')[1] || tutorial}`;
+                tutorialsList.appendChild(li);
+            });
+            
+            // Update external links
+            document.getElementById('external-resources-link').href = career.external;
+            document.getElementById('external-guidelines-link').href = career.external;
+            document.getElementById('external-tutorials-link').href = career.external;
+            
+            // Update section titles
+            document.querySelectorAll('.section-title').forEach(title => {
+                if (title.textContent.includes('Roadmap')) {
+                    title.textContent = `Your ${career.title} Roadmap`;
+                } else if (title.textContent.includes('Guidelines')) {
+                    title.textContent = `${career.title} Guidelines`;
+                } else if (title.textContent.includes('Tutorials')) {
+                    title.textContent = `${career.title} Tutorials`;
+                }
+            });
+        }
+
+        // Navigation functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show the targeted section
+                const target = this.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+
+        // Logout functionality
+        document.querySelector('.logout-btn').addEventListener('click', function() {
+            if(confirm('Are you sure you want to logout?')) {
+                alert('You have been logged out successfully.');
+                // In a real application, this would redirect to login page
+                window.location.href = '/logout';
+            }
+        });
+
+        // Initialize the page with career data
+        document.addEventListener("DOMContentLoaded", function() {
+            // Get the career key from the backend data
+            const careerKey = "{{ career_key }}";
+            
+            // Update the profile with the appropriate career data
+            updateProfile(careerKey);
+        });
+    </script>
+</body>
+</html>

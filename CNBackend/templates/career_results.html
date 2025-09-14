@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Career Recommendations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: #6dd5ed;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .results-container {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .results-header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .results-header p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .career-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #4b6cb7;
+        }
+
+        .career-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .career-title {
+            font-size: 22px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .match-badge {
+            background: linear-gradient(90deg, #2af598 0%, #009efd 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .career-description {
+            color: #34495e;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .skill {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+
+        .career-details {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: #2c3e50;
+            min-width: 150px;
+        }
+
+        .detail-value {
+            color: #34495e;
+        }
+
+        .profile-summary {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .profile-summary h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .profile-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .profile-item label {
+            display: block;
+            font-weight: 500;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .profile-item span {
+            color: #2c3e50;
+            font-size: 16px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(75, 108, 183, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #2c3e50;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #4b6cb7;
+            border: 1px solid #4b6cb7;
+        }
+
+        .btn-outline:hover {
+            background: #f0f4ff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .profile-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Flash Messages -->
+        <div class="flash-messages">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <!-- Recommendations Container -->
+        <div class="results-container">
+            <div class="results-header">
+                <h1><i class="ri-star-line"></i> Your Career Recommendations</h1>
+                <p>Hi {{ user_data.name }}! Based on your responses, here are the top career paths that match your profile</p>
+            </div>
+            
+            {% for prediction in predictions %}
+            <div class="career-card">
+                <div class="career-header">
+                    <div class="career-title">{{ prediction.name }}</div>
+                    <div class="match-badge">{{ prediction.match }}% Match</div>
+                </div>
+                <p class="career-description">{{ prediction.description }}</p>
+                
+                <div class="skills-container">
+                    {% for skill in prediction.skills %}
+                    <span class="skill">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+                
+                <div class="career-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Salary Range:</span>
+                        <span class="detail-value">{{ prediction.salary }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Work Environment:</span>
+                        <span class="detail-value">{{ prediction.work_env }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Education:</span>
+                        <span class="detail-value">{{ prediction.learning }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Team Structure:</span>
+                        <span class="detail-value">{{ prediction.team }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- User Summary -->
+            <div class="profile-summary">
+                <h2><i class="ri-user-line"></i> Your Profile Summary</h2>
+                <div class="profile-details">
+                    <div class="profile-item">
+                        <label>Age:</label>
+                        <span>{{ user_data.age }}</span>
+                    </div>
+                    <div class="profile-item">
+                        <label>Semester:</label>
+                        <span>{{ user_data.semester }}</span>
+                    </div>
+                    {% if user_data.interests %}
+                    <div class="profile-item">
+                        <label>Interests:</label>
+                        <span>{{ user_data.interests|join(', ') }}</span>
+                    </div>
+                    {% endif %}
+                    {% if user_data.skills %}
+                    <div class="profile-item">
+                        <label>Skills:</label>
+                        <span>{{ user_data.skills|join(', ') }}</span>
+                    </div>
+                    {% endif %}
+                    {% if user_data.subjects %}
+                    <div class="profile-item">
+                        <label>Favorite Subjects:</label>
+                        <span>{{ user_data.subjects|join(', ') }}</span>
+                    </div>
+                    {% endif %}
+                    {% if user_data.notes %}
+                    <div class="profile-item">
+                        <label>Additional Notes:</label>
+                        <span>{{ user_data.notes }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="downloadReport()">
+                    <i class="ri-download-line"></i> Download Detailed Report
+                </button>
+                <a href="{{ url_for('recommend') }}" class="btn btn-secondary">
+                    <i class="ri-refresh-line"></i> Retake Assessment
+                </a>
+                <a href="{{ url_for('homepage') }}" class="btn btn-outline">
+                    <i class="ri-home-line"></i> Back to Home
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p><i class="ri-check-double-line"></i> Assessment Complete! Thank you for completing the career assessment.</p>
+            <p>Your responses have been analyzed and saved.</p>
+        </footer>
+    </div>
+
+    <script>
+        function downloadReport() {
+            const name = "{{ user_data.name }}";
+            const age = "{{ user_data.age }}";
+            const semester = "{{ user_data.semester }}";
+            const interests = "{{ user_data.interests|join(', ') }}";
+            const skills = "{{ user_data.skills|join(', ') }}";
+            const subjects = "{{ user_data.subjects|join(', ') }}";
+            const notes = "{{ user_data.notes }}";
+            
+            const predictions = [
+    {% for prediction in predictions %}
+    {
+        name: "{{ prediction.name }}",
+        match: "{{ prediction.match }}",
+        description: "{{ prediction.description }}",
+        skills: [{{ prediction.skills | map('tojson') | join(', ') }}],
+        salary: "{{ prediction.salary }}",
+        work_env: "{{ prediction.work_env }}",
+        learning: "{{ prediction.learning }}",
+        team: "{{ prediction.team }}"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+];
+
+            
+            // Create HTML content for the report
+            const htmlContent = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Career Report - ${name}</title>
+                    <style>
+                        body { 
+                            font-family: 'Poppins', sans-serif; 
+                            padding: 30px; 
+                            color: #333; 
+                            max-width: 900px;
+                            margin: 0 auto;
+                            line-height: 1.6;
+                        }
+                        .header { 
+                            text-align: center; 
+                            margin-bottom: 30px; 
+                            padding-bottom: 20px;
+                            border-bottom: 2px solid #4b6cb7;
+                        }
+                        .logo {
+                            font-size: 28px;
+                            font-weight: 600;
+                            margin-bottom: 10px;
+                            color: #2c3e50;
+                        }
+                        .logo span {
+                            color: #4b6cb7;
+                        }
+                        .match-badge { 
+                            background: linear-gradient(90deg, #2af598 0%, #009efd 100%);
+                            color: white; 
+                            padding: 5px 15px; 
+                            border-radius: 20px; 
+                            font-weight: 500;
+                            display: inline-block;
+                            margin-left: 15px;
+                            font-size: 14px;
+                        }
+                        .career-card { 
+                            border: 1px solid #ddd; 
+                            border-radius: 10px; 
+                            padding: 25px; 
+                            margin-bottom: 25px;
+                            border-left: 5px solid #4b6cb7;
+                            background: #f8f9fa;
+                        }
+                        .salary { 
+                            color: #2196F3; 
+                            font-weight: bold; 
+                        }
+                        .skills-container {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 10px;
+                            margin: 15px 0;
+                        }
+                        .skill {
+                            background: #e3f2fd;
+                            color: #1976d2;
+                            padding: 5px 12px;
+                            border-radius: 15px;
+                            font-size: 14px;
+                        }
+                        .detail-item {
+                            margin-bottom: 8px;
+                            display: flex;
+                        }
+                        .detail-label {
+                            font-weight: 500;
+                            min-width: 150px;
+                        }
+                        .profile-grid {
+                            display: grid;
+                            grid-template-columns: repeat(2, 1fr);
+                            gap: 15px;
+                            margin-top: 20px;
+                        }
+                        .profile-item {
+                            background: #f8f9fa;
+                            padding: 15px;
+                            border-radius: 8px;
+                            border: 1px solid #eee;
+                        }
+                        .profile-item label {
+                            display: block;
+                            font-weight: 500;
+                            color: #7f8c8d;
+                            margin-bottom: 5px;
+                            font-size: 14px;
+                        }
+                        .footer {
+                            text-align: center;
+                            margin-top: 30px;
+                            padding-top: 20px;
+                            border-top: 1px solid #ddd;
+                            color: #7f8c8d;
+                            font-size: 14px;
+                        }
+                        @media print {
+                            body { padding: 15px; }
+                            .career-card { break-inside: avoid; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <div class="logo">Career <span>Navigator</span></div>
+                        <h1>Career Assessment Report</h1>
+                        <p>Generated for ${name} on ${new Date().toLocaleDateString()}</p>
+                    </div>
+                    
+                    ${predictions.map(prediction => `
+                    <div class="career-card">
+                        <h2>${prediction.name} <span class="match-badge">${prediction.match}% Match</span></h2>
+                        <p>${prediction.description}</p>
+                        
+                        <div class="skills-container">
+                            ${prediction.skills.map(skill => `<span class="skill">${skill}</span>`).join('')}
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label">Salary Range:</span>
+                            <span class="salary">${prediction.salary}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Work Environment:</span>
+                            <span>${prediction.work_env}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Education:</span>
+                            <span>${prediction.learning}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Team Structure:</span>
+                            <span>${prediction.team}</span>
+                        </div>
+                    </div>
+                    `).join('')}
+                    
+                    <h2>Your Profile Summary</h2>
+                    <div class="profile-grid">
+                        <div class="profile-item">
+                            <label>Age</label>
+                            <span>${age}</span>
+                        </div>
+                        <div class="profile-item">
+                            <label>Semester</label>
+                            <span>${semester}</span>
+                        </div>
+                        <div class="profile-item">
+                            <label>Interests</label>
+                            <span>${interests}</span>
+                        </div>
+                        <div class="profile-item">
+                            <label>Skills</label>
+                            <span>${skills}</span>
+                        </div>
+                        <div class="profile-item">
+                            <label>Favorite Subjects</label>
+                            <span>${subjects}</span>
+                        </div>
+                        <div class="profile-item">
+                            <label>Additional Notes</label>
+                            <span>${notes}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="footer">
+                        <p>Assessment generated by Career Navigator</p>
+                        <p>${new Date().toLocaleDateString()} - ${new Date().toLocaleTimeString()}</p>
+                    </div>
+                </body>
+                </html>
+            `;
+            
+            // Create download link
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${name.replace(/\s+/g, '_')}_Career_Report.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            // Show confirmation message
+            alert("Your career report has been downloaded successfully!");
+        }
+    
+    </script>
+</body>
+</html>

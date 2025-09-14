@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Recommendation Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/career.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+  <!-- NAVIGATION -->
+    <nav>
+        <div class="nav__header">
+            <div class="nav__logo">
+                <a href="{{ url_for('homepage') }}" class="logo">Career <span>Navigator</span></a>
+            </div>
+            <div class="nav__menu__btn" id="menu-btn">
+                <i class="ri-menu-line"></i>
+            </div>
+        </div>
+        <ul class="nav__links" id="nav-links">
+            <li><a href="{{ url_for('homepage') }}">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#job">Career</a></li>
+            <li><a href="#service">Service</a></li>
+            <li><a href="#client">Reviews</a></li>
+             <li><a href="{{ url_for('profile') }}" id="profile-link">Profile</a></li>
+            </ul>
+            </nav>
+
+  <div class="form-wrapper" id="formWrapper">
+    <div class="progress-bar">
+      <div class="progress" id="progressBar"></div>
+    </div>
+    <div class="step-indicator" id="stepIndicator">Step 1 of 6</div>
+
+   <form id="careerForm" method="POST" action="{{ url_for('recommend') }}">
+      <!-- Step 1 -->
+      <div class="form-step active">
+        <h2>Step 1: Personal Information</h2>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" name="name" id="name" required placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label for="age">Age</label>
+          <input type="number"  name="age" id="age" required placeholder="Your age" min="16" max="60" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" name="email" id="email" required placeholder="your@email.com" />
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="form-step">
+        <h2>Step 2: Academic Background</h2>
+        <div class="form-group">
+          <label for="semester">Current Semester</label>
+          <select id="semester" name="semester" required>
+            <option value="" disabled selected>Select your semester</option>
+            <option>1st Semester</option>
+            <option>2nd Semester</option>
+            <option>3rd Semester</option>
+            <option>4th Semester</option>
+            <option>5th Semester</option>
+            <option>6th Semester</option>
+            <option>7th Semester</option>
+            <option>8th Semester</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="form-step">
+        <h2>Step 3: Interests & Preferences</h2>
+        <div class="form-group">
+          <label>Select your interests</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" name="interests" id="ai" value="Artificial Intelligence">
+              <label for="ai">Artificial Intelligence</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="interests" id="web" value="Web Development">
+              <label for="web">Web Development</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="interests" id="cyber" value="Cybersecurity">
+              <label for="cyber">Cybersecurity</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="interests" id="pm" value="Project Management">
+              <label for="pm">Project Management</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="interests" id="uiux" value="UI/UX Design">
+              <label for="uiux">UI/UX Design</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="interests" id="ds" value="Data Science">
+              <label for="ds">Data Science</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="interests" id="mobile" value="Mobile Development">
+              <label for="mobile">Mobile Development</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="form-step">
+        <h2>Step 4: Your Skills</h2>
+        <div class="form-group">
+          <label>Select your technical and soft skills</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" name="skills" id="python" value="Python">
+              <label for="python">Python</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="skills" id="sql" value="SQL">
+              <label for="sql">SQL</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="skills" id="react" value="React">
+              <label for="react">React</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="skills" id="html" value="HTML/CSS/JS">
+              <label for="html">HTML/CSS/JS</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="skills" id="figma" value="Figma">
+              <label for="figma">Figma</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="skills" id="java" value="Java">
+              <label for="java">Java</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="skills" id="excel" value="Excel">
+              <label for="excel">Excel</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="skills" id="comm" value="Communication">
+              <label for="comm">Communication</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="skills" id="problem" value="Problem Solving">
+              <label for="problem">Problem Solving</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="skills" id="lead" value="Leadership">
+              <label for="lead">Leadership</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="skills" id="design" value="Designing">
+              <label for="design">Designing</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="form-step">
+        <h2>Step 5: Favorite CSIT Subjects</h2>
+        <div class="form-group">
+          <label>Select subjects you enjoyed most</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" name="subjects" id="ai-sub" value="Artificial Intelligence">
+              <label for="ai-sub">Artificial Intelligence</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="subjects" id="web-sub" value="Web Technology">
+              <label for="web-sub">Web Technology</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="subjects" id="db-sub" value="Database Management">
+              <label for="db-sub">Database Management</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="subjects" id="dsa-sub" value="DSA">
+              <label for="dsa-sub">DSA</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="subjects" id="net-sub" value="Networking">
+              <label for="net-sub">Networking</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="subjects" id="cg-sub" value="Computer Graphics">
+              <label for="cg-sub">Computer Graphics</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" name="subjects" id="mobile-sub" value="Mobile Programming">
+              <label for="mobile-sub">Mobile Programming</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="form-step">
+        <h2>Step 6: Additional Notes</h2>
+        <div class="form-group">
+          <label for="notes">Any other preferences or skills not listed?</label>
+          <textarea id="notes" name="notes" rows="4" placeholder="Tell us about your career aspirations, preferred work environment, or any other relevant information..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-nav">
+       <button type="button" id="prevBtn">
+  <i class="ri-arrow-left-line"></i> Previous
+</button>
+
+        <button type="button" id="nextBtn">
+          Next <i class="ri-arrow-right-line"></i>
+          <!-- <i class="ri-check-line"></i>
+          Submit -->
+        
+        </button>
+
+
+      </div>
+    </form>
+  </div>
+
+
+      <!-- <div class="action-buttons">
+        <button class="btn-primary" onclick="downloadReport()">
+          <i class="ri-download-line"></i> Download Detailed Report
+        </button>
+        <button class="btn-secondary" onclick="retakeAssessment()">
+          <i class="ri-refresh-line"></i> Retake Assessment
+        </button>
+      </div>
+    </div>
+    <div class="submission-message" id="submissionMessage" style="display: none;">
+  <h2><i class="ri-check-double-line"></i> Your response has been submitted!</h2>
+  <p>Thank you for completing the assessment. Your inputs have been recorded.</p>
+</div> -->
+
+  </div>
+
+  <script>
+    const steps = document.querySelectorAll(".form-step");
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const progressBar = document.getElementById("progressBar");
+    const stepIndicator = document.getElementById("stepIndicator");
+    const formWrapper = document.getElementById("formWrapper");
+    const recommendationsContainer = document.getElementById("recommendationsContainer");
+   let currentStep = 0;
+
+// Initialize the button states
+function initializeButtons() {
+  // Set Next button text
+  if (currentStep === steps.length - 1) {
+    nextBtn.innerHTML = '<i class="ri-check-line"></i> Submit';
+  } else {
+    nextBtn.innerHTML = 'Next <i class="ri-arrow-right-line"></i>';
+  }
+  
+  // Set Previous button visibility
+  if (currentStep === 0) {
+    prevBtn.style.visibility = "hidden";
+    prevBtn.style.opacity = "0";
+  } else {
+    prevBtn.style.visibility = "visible";
+    prevBtn.style.opacity = "1";
+  }
+}
+
+// Call this function on page load
+    initializeButtons();
+    updateProgress();
+
+    function updateProgress() {
+      const progress = ((currentStep + 1) / steps.length) * 100;
+      progressBar.style.width = `${progress}%`;
+      stepIndicator.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+    }
+
+    function showStep(index) {
+  steps.forEach((step, i) => {
+    step.classList.toggle("active", i === index);
+  });
+  
+  if (currentStep === steps.length - 1) {
+    nextBtn.innerHTML = '<i class="ri-check-line"></i> Submit';
+  } else {
+    nextBtn.innerHTML = 'Next <i class="ri-arrow-right-line"></i>';
+  }
+  
+  // Update Previous button visibility - show from step 2 onward
+  if (currentStep === 0) {
+    prevBtn.style.visibility = "hidden";
+    prevBtn.style.opacity = "0";
+  } else {
+    prevBtn.style.visibility = "visible";
+    prevBtn.style.opacity = "1";
+  }
+  
+  updateProgress();
+}
+
+ nextBtn.addEventListener("click", () => {
+  if (validateStep(currentStep)) {
+    if (currentStep < steps.length - 1) {
+      currentStep++;
+      showStep(currentStep);
+    } else {
+      // Submit the form when final step is done
+      document.getElementById("careerForm").submit();
+    }
+  }
+});
+
+    prevBtn.addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    });
+
+    function validateStep(step) {
+      const currentStepElements = steps[step].querySelectorAll("[required]");
+      let isValid = true;
+      
+      currentStepElements.forEach(element => {
+        if (!element.value.trim()) {
+          element.style.borderColor = "var(--accent)";
+          isValid = false;
+          setTimeout(() => {
+            element.style.borderColor = "var(--border-color)";
+          }, 2000);
+        }
+      });
+      
+      return isValid;
+    }
+
+   function showRecommendations() {
+  // Hide form with slide-out animation
+  formWrapper.classList.add('slide-out');
+
+  // After slide-out, show the message
+  setTimeout(() => {
+    formWrapper.style.display = 'none';
+
+    // Show submission message
+    const submissionMessage = document.getElementById('submissionMessage');
+    submissionMessage.style.display = 'block';
+
+    // ⏳ After 3 seconds, hide the message and show recommendations
+    setTimeout(() => {
+      submissionMessage.style.display = 'none';
+      recommendationsContainer.classList.add('slide-in');
+    }, 3000); // 3000ms = 3 seconds
+
+  }, 500); // wait for form slide-out animation
+}
+
+
+
+    function downloadReport() {
+      // Simulate download functionality
+      alert("Detailed career report would be downloaded here!");
+    }
+
+   function retakeAssessment() {
+  // Reset form and show it again
+  recommendationsContainer.classList.remove('slide-in');
+  formWrapper.style.display = 'block';
+  formWrapper.classList.remove('slide-out');
+
+  // Hide the submission message
+  document.getElementById('submissionMessage').style.display = 'none';
+
+  // Reset form data
+  document.querySelector("form").reset();
+  currentStep = 0;
+  showStep(currentStep);
+}
+  </script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Navigator for IT Students</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+        :root {
+            --primary-color: #6a38c2;
+            --primary-color-dark: #6132b4;
+            --text-dark: #262626;
+            --text-light: #737373;
+            --extra-light: #e5e5e5;
+            --white: #ffffff;
+            --max-width: 1200px;
+        }
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+        }
+
+        .hero {
+            width: 100%;
+            min-height: 100vh;
+            background: var(--extra-light);
+        }
+
+        nav {
+            position: fixed;
+            isolation: isolate;
+            width: 100%;
+            max-width: var(--max-width);
+            margin-inline: auto;
+            z-index: 9;
+            background-color: var(--extra-light);
+        }
+
+        .nav__header {
+            padding: 1rem;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--extra-light);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: #fa6021;
+        }
+
+        .user-profile {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            object-fit: cover;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            position: absolute;
+            top: 65px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 2rem;
+            background-color: var(--extra-light);
+            transition: 0.5s;
+            z-index: -1;
+            transform: translateY(-100%);
+        }
+
+        nav ul.open {
+            transform: translateY(0);
+        }
+
+        nav ul li {
+            list-style: none;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav__menu__btn {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: block;
+        }
+
+        .sub-menu-wrap {
+            position: absolute;
+            top: 65px;
+            right: 1rem;
+            width: 320px;
+            max-height: 0px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .sub-menu-wrap.open-menu {
+            max-height: 400px;
+        }
+
+        .sub-menu {
+            background: var(--white);
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .user-info img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-info h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .sub-menu hr {
+            border: 0;
+            height: 1px;
+            background: var(--extra-light);
+            margin: 15px 0;
+        }
+
+        .sub-menu-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+            margin: 12px 0;
+            padding: 8px 0;
+            transition: 0.3s;
+        }
+
+        .sub-menu-link:hover {
+            color: var(--primary-color);
+        }
+
+        .sub-menu-link i {
+            width: 20px;
+            margin-right: 15px;
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .sub-menu-link span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .sub-menu-link .arrow {
+            margin-left: auto;
+            color: var(--text-light);
+        }
+
+        .sub-menu-link:hover .arrow {
+            color: var(--primary-color);
+        }
+
+        /* Demo content */
+        .content {
+            padding: 5rem 1rem;
+            text-align: center;
+        }
+
+        .content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .content p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-light);
+            line-height: 1.75rem;
+        }
+
+        @media (width > 768px) {
+            nav {
+                position: static;
+                padding: 2rem 1rem;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 2rem;
+            }
+
+            .nav__header {
+                padding: 0;
+                background-color: transparent;
+            }
+
+            .nav__menu__btn {
+                display: none;
+            }
+
+            nav ul {
+                position: static;
+                padding: 0;
+                flex-direction: row;
+                justify-content: flex-end;
+                background-color: transparent;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <nav>
+            <div class="nav__header">
+                <div class="logo">Career<span>Navigator</span></div>
+                <i class="ri-menu-line nav__menu__btn" onclick="toggleNav()"></i>
+            </div>
+            
+            <ul>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Career</a></li>
+                <li><a href="#">Service</a></li>
+                <li><a href="#">Reviews</a></li>
+            </ul>
+            
+            <img src="assets\profile1.jpg" 
+                 class="user-profile" onclick="toggleMenu()" alt="Profile">
+            
+            <div class="sub-menu-wrap" id="subMenu">
+                <div class="sub-menu">
+                    <div class="user-info">
+                        <img src="assets\profile1.jpg" alt="Profile">
+                        <h2>Saru Khanal</h2>
+                    </div>
+                    <hr>
+                    <a href="#" class="sub-menu-link">
+                        <i class="ri-user-line"></i>
+                        <span>Edit Profile</span>
+                        <i class="ri-arrow-right-s-line arrow"></i>
+                    </a>
+                    <a href="#" class="sub-menu-link">
+                        <i class="ri-settings-3-line"></i>
+                        <span>Settings & Privacy</span>
+                        <i class="ri-arrow-right-s-line arrow"></i>
+                    </a>
+                    <a href="#" class="sub-menu-link">
+                        <i class="ri-question-line"></i>
+                        <span>Help & Support</span>
+                        <i class="ri-arrow-right-s-line arrow"></i>
+                    </a>
+                    <a href="#" class="sub-menu-link">
+                        <i class="ri-logout-box-line"></i>
+                        <span>Logout</span>
+                        <i class="ri-arrow-right-s-line arrow"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="content">
+            <h1>Welcome to Career Navigator</h1>
+            <p>Your guide to navigating IT career opportunities. Click on the profile image in the top right to see the dropdown menu in action.</p>
+        </div>
+    </div>
+
+    <script>
+        let subMenu = document.getElementById('subMenu');
+        
+        function toggleMenu() {
+            subMenu.classList.toggle('open-menu');
+        }
+
+        function toggleNav() {
+            document.querySelector('nav ul').classList.toggle('open');
+        }
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const profileImg = document.querySelector('.user-profile');
+            const navMenu = document.querySelector('nav ul');
+            const menuBtn = document.querySelector('.nav__menu__btn');
+            
+            if (!subMenu.contains(event.target) && !profileImg.contains(event.target)) {
+                subMenu.classList.remove('open-menu');
+            }
+            
+            if (!navMenu.contains(event.target) && !menuBtn.contains(event.target)) {
+                navMenu.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>
